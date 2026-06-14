@@ -1,39 +1,80 @@
-function TaskItem({ task, deleteTask, toggleTask, editTask }) {
+import { useState } from "react";
+
+function TaskItem({
+  task,
+  deleteTask,
+  toggleTask,
+  editTask,
+}) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [updatedTitle, setUpdatedTitle] =
+    useState(task.title);
+
+  const handleSave = () => {
+    if (updatedTitle.trim() === "") return;
+
+    editTask(task.id, updatedTitle);
+    setIsEditing(false);
+  };
+
   return (
-    <div
-      style={{
-        margin: "10px 0",
-        padding: "10px",
-        border: "1px solid gray",
-      }}
-    >
+    <div className="task-card">
       <input
         type="checkbox"
         checked={task.completed}
         onChange={() => toggleTask(task.id)}
       />
 
-      <span
-        style={{
-          marginLeft: "10px",
-          textDecoration: task.completed
-            ? "line-through"
-            : "none",
-        }}
-      >
-        {task.title} - {task.priority}
-      </span>
+      <div className="task-text">
+        {isEditing ? (
+          <input
+            type="text"
+            value={updatedTitle}
+            onChange={(e) =>
+              setUpdatedTitle(e.target.value)
+            }
+          />
+        ) : (
+          <>
+            <span
+              className={
+                task.completed
+                  ? "completed"
+                  : ""
+              }
+            >
+              {task.title}
+            </span>
+
+            {" - "}
+
+            <span
+              className={task.priority.toLowerCase()}
+            >
+              {task.priority}
+            </span>
+          </>
+        )}
+      </div>
+
+      {isEditing ? (
+        <button onClick={handleSave}>
+          Save
+        </button>
+      ) : (
+        <button
+          onClick={() =>
+            setIsEditing(true)
+          }
+        >
+          Edit
+        </button>
+      )}
 
       <button
-        onClick={() => editTask(task.id)}
-        style={{ marginLeft: "10px" }}
-      >
-        Edit
-      </button>
-
-      <button
-        onClick={() => deleteTask(task.id)}
-        style={{ marginLeft: "10px" }}
+        onClick={() =>
+          deleteTask(task.id)
+        }
       >
         Delete
       </button>

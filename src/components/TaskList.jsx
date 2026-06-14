@@ -6,10 +6,6 @@ function TaskList({
   toggleTask,
   editTask,
 }) {
-  if (tasks.length === 0) {
-    return <p>No Tasks Found</p>;
-  }
-
   return (
     <div>
       {tasks.map((task) => (
