@@ -1,13 +1,12 @@
 function SearchBar({ search, setSearch }) {
   return (
-    <div style={{ margin: "20px 0" }}>
+    <div className="search-section">
       <input
+        className="input-field"
         type="text"
-        placeholder="Search Task..."
+        placeholder="Search tasks..."
         value={search}
-        onChange={(e) =>
-          setSearch(e.target.value)
-        }
+        onChange={(e) => setSearch(e.target.value)}
       />
     </div>
   );

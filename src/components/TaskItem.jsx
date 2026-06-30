@@ -18,8 +18,9 @@ function TaskItem({
   };
 
   return (
-    <div className="task-card">
+    <div className={`task-card ${task.completed ? "task-completed" : ""}`}>
       <input
+        className="task-checkbox"
         type="checkbox"
         checked={task.completed}
         onChange={() => toggleTask(task.id)}
@@ -28,56 +29,39 @@ function TaskItem({
       <div className="task-text">
         {isEditing ? (
           <input
+            className="input-field"
             type="text"
             value={updatedTitle}
-            onChange={(e) =>
-              setUpdatedTitle(e.target.value)
-            }
+            onChange={(e) => setUpdatedTitle(e.target.value)}
           />
         ) : (
           <>
-            <span
-              className={
-                task.completed
-                  ? "completed"
-                  : ""
-              }
-            >
+            <span className={task.completed ? "task-title completed" : "task-title"}>
               {task.title}
             </span>
 
-            {" - "}
-
-            <span
-              className={task.priority.toLowerCase()}
-            >
+            <span className={`task-badge ${task.priority.toLowerCase()}`}>
               {task.priority}
             </span>
           </>
         )}
       </div>
 
-      {isEditing ? (
-        <button onClick={handleSave}>
-          Save
-        </button>
-      ) : (
-        <button
-          onClick={() =>
-            setIsEditing(true)
-          }
-        >
-          Edit
-        </button>
-      )}
+      <div className="task-actions">
+        {isEditing ? (
+          <button className="btn btn-primary" onClick={handleSave}>
+            Save
+          </button>
+        ) : (
+          <button className="btn btn-secondary" onClick={() => setIsEditing(true)}>
+            Edit
+          </button>
+        )}
 
-      <button
-        onClick={() =>
-          deleteTask(task.id)
-        }
-      >
-        Delete
-      </button>
+        <button className="btn btn-danger" onClick={() => deleteTask(task.id)}>
+          Delete
+        </button>
+      </div>
     </div>
   );
 }

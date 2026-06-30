@@ -26,15 +26,17 @@ function TaskForm({ addTask }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="task-form" onSubmit={handleSubmit}>
       <input
+        className="input-field"
         type="text"
-        placeholder="Enter task"
+        placeholder="Enter a new task"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
       />
 
       <select
+        className="input-field"
         value={priority}
         onChange={(e) => setPriority(e.target.value)}
       >
@@ -43,7 +45,9 @@ function TaskForm({ addTask }) {
         <option value="Low">Low</option>
       </select>
 
-      <button type="submit">Add Task</button>
+      <button className="btn btn-primary" type="submit">
+        Add Task
+      </button>
     </form>
   );
 }

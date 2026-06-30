@@ -1,9 +1,10 @@
 function FilterBar({ filter, setFilter }) {
   return (
-    <div style={{ margin: "20px 0" }}>
-      <label>Filter by Priority: </label>
+    <div className="filter-section">
+      <label className="filter-label">Filter by Priority</label>
 
       <select
+        className="input-field"
         value={filter}
         onChange={(e) => setFilter(e.target.value)}
       >

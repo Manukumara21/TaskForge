@@ -7,7 +7,7 @@ function TaskList({
   editTask,
 }) {
   return (
-    <div>
+    <div className="task-list">
       {tasks.map((task) => (
         <TaskItem
           key={task.id}
